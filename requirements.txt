@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pandas
+scikit-learn
+joblib
+sqlalchemy
+psycopg[binary]
+streamlit
+requests
+pytest
+httpx
+python-dotenv
