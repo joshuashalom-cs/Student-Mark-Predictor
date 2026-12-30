@@ -15,10 +15,15 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-API_URL = os.getenv(
-    "STUDENT_API_URL",
-    "http://127.0.0.1:8000"
-).rstrip("/")
+try:
+    API_URL = st.secrets["STUDENT_API_URL"]
+except Exception:
+    API_URL = os.getenv(
+        "STUDENT_API_URL",
+        "http://127.0.0.1:8000"
+    )
+
+API_URL = API_URL.rstrip("/")
 
 # ------------------------------------------------------------
 # Styling
