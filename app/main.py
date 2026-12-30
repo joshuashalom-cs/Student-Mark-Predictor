@@ -7,12 +7,15 @@ import pandas as pd
 from pathlib import Path
 
 from app.schemas import StudentInput
-from app.database import get_db
+from app.database import get_db, engine, Base
 from app.models import PredictionRecord
 
 
 # Create FastAPI application
 app = FastAPI(title="Student Performance Prediction API")
+
+# Create database tables
+
 
 
 # Load trained ML model
@@ -21,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "Models" / "student_score_model.joblib"
 
 model = joblib.load(MODEL_PATH)
-
+Base.metadata.create_all(bind=engine)
 
 # Home endpoint
 @app.get("/")
