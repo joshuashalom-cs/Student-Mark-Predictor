@@ -15,7 +15,10 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-API_URL = os.getenv("STUDENT_API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_URL = os.getenv(
+    "STUDENT_API_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 
 # ------------------------------------------------------------
 # Styling
@@ -232,7 +235,7 @@ with predict_tab:
                 try:
                     result = submit_prediction(payload)
                     score = result.get("predicted_math_score")
-                    prediction_id = result.get("prediction_id")
+                    prediction_id = result.get("id")
                     st.success(result.get("message", "Prediction completed and saved."))
                     result_col1, result_col2 = st.columns(2)
                     result_col1.metric(
@@ -251,8 +254,8 @@ with predict_tab:
 
     if "last_prediction" in st.session_state and not submitted:
         last = st.session_state["last_prediction"]
-        if last.get("prediction_id") is not None:
-            st.info(f"Most recent saved prediction ID: {last['prediction_id']}")
+        if last.get("id") is not None:
+            st.info(f"Most recent saved prediction ID: {last['id']}")
 
 with history_tab:
     st.subheader("Saved student predictions")

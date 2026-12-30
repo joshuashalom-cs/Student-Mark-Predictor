@@ -18,7 +18,7 @@ app = FastAPI(title="Student Performance Prediction API")
 # Load trained ML model
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-MODEL_PATH = BASE_DIR / "models" / "student_score_model.joblib"
+MODEL_PATH = BASE_DIR / "Models" / "student_score_model.joblib"
 
 model = joblib.load(MODEL_PATH)
 
